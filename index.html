@@ -1,1218 +1,183 @@
-DOCTYPE html>
-html lang="ru">
-head>
-    meta charset="UTF-8">
-    meta name="viewport" content="width=device-width, initial-scale=1.0">
-    title>ComfortWorld - Minecraft Магазинtitle>
-    link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ComfortWorld — Minecraft Магазин</title>
+    <style>
         :root {
-            --primary-dark: #0a0e27;
-            --primary-blue: #1a1f4e;
-            --primary-purple: #4a1a8a;
-            --accent-purple: #8a3ab9;
-            --accent-violet: #b44aff;
-            --accent-blue: #2a5aff;
-            --text-light: #e0e0ff;
-            --text-muted: #a0a0c0;
-            --card-bg: rgba(26, 31, 78, 0.8);
-            --card-border: rgba(138, 58, 185, 0.3);
-            --btn-primary: linear-gradient(135deg, #8a3ab9, #4a1a8a);
-            --btn-hover: linear-gradient(135deg, #b44aff, #8a3ab9);
-            --success: #00cc66;
-            --warning: #ffaa00;
-            --danger: #ff4444;
+            --bg-dark: #0a0e27;
+            --bg-darker: #060918;
+            --bg-card: #111533;
+            --bg-card-hover: #1a1f45;
+            --accent-violet: #8a3ab9;
+            --accent-blue: #4a6cf7;
+            --accent-cyan: #00d4ff;
+            --text-main: #e8eaf6;
+            --text-muted: #9e9eb8;
+            --border: #2a2f5a;
+            --success: #4caf50;
+            --danger: #f44336;
+            --warning: #ff9800;
+            --gradient-hero: linear-gradient(135deg, #0a0e27 0%, #1a0a3e 50%, #0a1e3a 100%);
+            --gradient-violet: linear-gradient(135deg, #8a3ab9, #4a6cf7);
+            --gradient-blue: linear-gradient(135deg, #4a6cf7, #00d4ff);
         }
 
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(180deg, #050818 0%, #0a0e27 30%, #1a0a3a 70%, #0a0e27 100%);
-            color: var(--text-light);
-            min-height: 100vh;
+            background: var(--bg-darker);
+            color: var(--text-main);
             overflow-x: hidden;
-            position: relative;
-        }
-
-        /* Snowfall */
-        #snowfall {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .snowflake {
-            position: absolute;
-            top: -10px;
-            color: rgba(255, 255, 255, 0.6);
-            font-size: 14px;
-            animation: fall linear infinite;
-            text-shadow: 0 0 5px rgba(138, 58, 185, 0.3);
-        }
-
-        @keyframes fall {
-            0% {
-                transform: translateY(-10px) rotate(0deg);
-                opacity: 1;
-            }
-            100% {
-                transform: translateY(100vh) rotate(360deg);
-                opacity: 0.3;
-            }
-        }
-
-        /* Stars background */
-        .stars {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .star {
-            position: absolute;
-            width: 2px;
-            height: 2px;
-            background: white;
-            border-radius: 50%;
-            animation: twinkle 3s infinite alternate;
-        }
-
-        @keyframes twinkle {
-            0% { opacity: 0.3; }
-            100% { opacity: 1; }
-        }
-
-        /* Navigation */
-        nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 1000;
-            background: rgba(10, 14, 39, 0.95);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--card-border);
-            padding: 15px 0;
-        }
-
-        .nav-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            text-decoration: none;
-            color: var(--text-light);
-        }
-
-        .logo-icon {
-            width: 40px;
-            height: 40px;
-            background: linear-gradient(135deg, var(--accent-purple), var(--accent-violet));
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-            color: white;
-            box-shadow: 0 4px 15px rgba(138, 58, 185, 0.4);
-        }
-
-        .logo-text {
-            font-size: 24px;
-            font-weight: bold;
-            background: linear-gradient(135deg, var(--accent-violet), var(--accent-blue));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 25px;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 15px;
-            transition: color 0.3s, text-shadow 0.3s;
-        }
-
-        .nav-links a:hover {
-            color: var(--accent-violet);
-            text-shadow: 0 0 10px rgba(180, 74, 255, 0.5);
-        }
-
-        .nav-right {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .online-indicator {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 6px 12px;
-            background: rgba(0, 204, 102, 0.15);
-            border: 1px solid rgba(0, 204, 102, 0.3);
-            border-radius: 20px;
-            font-size: 13px;
-            color: var(--success);
-        }
-
-        .online-dot {
-            width: 8px;
-            height: 8px;
-            background: var(--success);
-            border-radius: 50%;
-            animation: pulse 2s infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(0, 204, 102, 0.4); }
-            50% { box-shadow: 0 0 0 6px rgba(0, 204, 102, 0); }
-        }
-
-        .cart-btn {
-            position: relative;
-            background: var(--btn-primary);
-            border: none;
-            color: white;
-            padding: 8px 16px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 14px;
-            transition: background 0.3s;
-        }
-
-        .cart-btn:hover {
-            background: var(--btn-hover);
-        }
-
-        .cart-count {
-            position: absolute;
-            top: -8px;
-            right: -8px;
-            background: var(--danger);
-            color: white;
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 11px;
-            font-weight: bold;
-        }
-
-        /* Main Content */
-        main {
-            position: relative;
-            z-index: 1;
-        }
-
-        /* Hero Section */
-        .hero {
-            padding: 140px 20px 80px;
-            text-align: center;
-            position: relative;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 600px;
-            height: 600px;
-            background: radial-gradient(circle, rgba(138, 58, 185, 0.2) 0%, transparent 70%);
-            pointer-events: none;
-        }
-
-        .hero h1 {
-            font-size: 48px;
-            margin-bottom: 20px;
-            background: linear-gradient(135deg, var(--accent-violet), var(--accent-blue), var(--accent-purple));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-shadow: none;
-        }
-
-        .hero p {
-            font-size: 20px;
-            color: var(--text-muted);
-            max-width: 600px;
-            margin: 0 auto 40px;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 20px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            padding: 14px 32px;
-            border: none;
-            border-radius: 12px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .btn:hover {
-            transform: translateY(-2px);
-        }
-
-        .btn-primary {
-            background: var(--btn-primary);
-            color: white;
-            box-shadow: 0 4px 20px rgba(138, 58, 185, 0.4);
-        }
-
-        .btn-primary:hover {
-            background: var(--btn-hover);
-            box-shadow: 0 6px 25px rgba(138, 58, 185, 0.6);
-        }
-
-        .btn-discord {
-            background: #5865F2;
-            color: white;
-            box-shadow: 0 4px 20px rgba(88, 101, 242, 0.4);
-        }
-
-        .btn-discord:hover {
-            background: #4752c4;
-            box-shadow: 0 6px 25px rgba(88, 101, 242, 0.6);
-        }
-
-        .btn-secondary {
-            background: rgba(138, 58, 185, 0.2);
-            color: var(--accent-violet);
-            border: 1px solid var(--card-border);
-        }
-
-        .btn-secondary:hover {
-            background: rgba(138, 58, 185, 0.3);
-        }
-
-        .btn-sm {
-            padding: 8px 16px;
-            font-size: 13px;
-        }
-
-        .btn-danger {
-            background: rgba(255, 68, 68, 0.2);
-            color: var(--danger);
-            border: 1px solid rgba(255, 68, 68, 0.3);
-        }
-
-        .btn-danger:hover {
-            background: rgba(255, 68, 68, 0.3);
-        }
-
-        .note-link {
-            font-size: 12px;
-            color: var(--text-muted);
-            margin-top: 5px;
-            display: block;
-        }
-
-        /* Sections */
-        .section {
-            padding: 60px 20px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 36px;
-            margin-bottom: 40px;
-            background: linear-gradient(135deg, var(--accent-violet), var(--accent-blue));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .section-subtitle {
-            text-align: center;
-            color: var(--text-muted);
-            margin-bottom: 40px;
-            font-size: 16px;
-        }
-
-        /* Categories */
-        .categories {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 25px;
-            margin-bottom: 50px;
-        }
-
-        .category-card {
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 16px;
-            padding: 30px;
-            text-align: center;
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-
-        .category-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(138, 58, 185, 0.3);
-        }
-
-        .category-icon {
-            font-size: 40px;
-            margin-bottom: 15px;
-            display: block;
-        }
-
-        .category-card h3 {
-            font-size: 20px;
-            margin-bottom: 10px;
-            color: var(--text-light);
-        }
-
-        .category-card p {
-            color: var(--text-muted);
-            font-size: 14px;
-        }
-
-        /* Shop */
-        .shop-controls {
-            display: flex;
-            gap: 15px;
-            margin-bottom: 30px;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .search-box {
-            padding: 10px 16px;
-            border: 1px solid var(--card-border);
-            background: rgba(26, 31, 78, 0.6);
-            color: var(--text-light);
-            border-radius: 8px;
-            font-size: 14px;
-            min-width: 250px;
-        }
-
-        .search-box::placeholder {
-            color: var(--text-muted);
-        }
-
-        .filter-btn {
-            padding: 10px 20px;
-            border: 1px solid var(--card-border);
-            background: rgba(26, 31, 78, 0.6);
-            color: var(--text-muted);
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.3s;
-            font-size: 14px;
-        }
-
-        .filter-btn:hover, .filter-btn.active {
-            background: var(--btn-primary);
-            color: white;
-            border-color: var(--accent-purple);
-        }
-
-        /* Product Cards */
-        .products-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 25px;
-        }
-
-        .product-card {
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 16px;
-            padding: 25px;
-            text-align: center;
-            transition: transform 0.3s, box-shadow 0.3s;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .product-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, var(--accent-purple), var(--accent-violet));
-        }
-
-        .product-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(138, 58, 185, 0.3);
-        }
-
-        .product-icon {
-            width: 70px;
-            height: 70px;
-            margin: 0 auto 20px;
-            border-radius: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 32px;
-        }
-
-        .product-icon.vampire {
-            background: linear-gradient(135deg, #8b0000, #2d0000);
-            box-shadow: 0 4px 15px rgba(139, 0, 0, 0.4);
-        }
-
-        .product-icon.god {
-            background: linear-gradient(135deg, #ffd700, #b8860b);
-            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
-        }
-
-        .product-icon.diablo {
-            background: linear-gradient(135deg, #4a0000, #2d0000);
-            box-shadow: 0 4px 15px rgba(74, 0, 0, 0.4);
-        }
-
-        .product-icon.pegasus {
-            background: linear-gradient(135deg, #00bfff, #0000ff);
-            box-shadow: 0 4px 15px rgba(0, 191, 255, 0.4);
-        }
-
-        .product-icon.rabbit {
-            background: linear-gradient(135deg, #ff69b4, #ff1493);
-            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.4);
-        }
-
-        .product-name {
-            font-size: 20px;
-            font-weight: bold;
-            margin-bottom: 8px;
-            color: var(--text-light);
-        }
-
-        .product-desc {
-            font-size: 13px;
-            color: var(--text-muted);
-            margin-bottom: 15px;
-            line-height: 1.5;
-        }
-
-        .product-price {
-            font-size: 28px;
-            font-weight: bold;
-            color: var(--success);
-            margin-bottom: 15px;
-        }
-
-        .product-price span {
-            font-size: 16px;
-            color: var(--text-muted);
-        }
-
-        /* Cart */
-        .cart-container {
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 16px;
-            padding: 30px;
-            margin-top: 40px;
-            display: none;
-        }
-
-        .cart-container.active {
-            display: block;
-        }
-
-        .cart-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-        }
-
-        .cart-items {
-            margin-bottom: 20px;
-        }
-
-        .cart-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 15px;
-            border-bottom: 1px solid rgba(138, 58, 185, 0.2);
-        }
-
-        .cart-item-info {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .cart-item-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 18px;
-        }
-
-        .quantity-controls {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .qty-btn {
-            width: 30px;
-            height: 30px;
-            border: 1px solid var(--card-border);
-            background: rgba(26, 31, 78, 0.6);
-            color: var(--text-light);
-            border-radius: 6px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 16px;
-        }
-
-        .qty-btn:hover {
-            background: var(--btn-primary);
-        }
-
-        .cart-total {
-            text-align: right;
-            font-size: 24px;
-            font-weight: bold;
-            color: var(--success);
-            margin: 20px 0;
-        }
-
-        .checkout-btn {
-            width: 100%;
-            padding: 14px;
-            background: var(--btn-primary);
-            color: white;
-            border: none;
-            border-radius: 12px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.3s;
-        }
-
-        .checkout-btn:hover {
-            background: var(--btn-hover);
-        }
-
-        /* About, Rules, Support Sections */
-        .info-section {
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 16px;
-            padding: 40px;
-            margin-bottom: 30px;
-        }
-
-        .info-section h3 {
-            font-size: 24px;
-            margin-bottom: 20px;
-            color: var(--accent-violet);
-        }
-
-        .info-section p {
-            color: var(--text-muted);
-            line-height: 1.8;
-            margin-bottom: 15px;
-        }
-
-        .info-section ul {
-            list-style: none;
-            padding: 0;
-        }
-
-        .info-section ul li {
-            padding: 10px 0;
-            padding-left: 25px;
-            position: relative;
-            color: var(--text-muted);
             line-height: 1.6;
         }
 
-        .info-section ul li::before {
-            content: '❄';
-            position: absolute;
-            left: 0;
-            color: var(--accent-violet);
+        /* SNOWFALL */
+        .snowfall { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999; }
+        .snowflake { position: absolute; top: -10px; color: white; animation: fall linear infinite; opacity: 0.7; }
+        @keyframes fall {
+            0% { transform: translateY(-10px) rotate(0deg); opacity: 0.7; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0.2; }
         }
 
-        /* Modal */
-        .modal-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.7);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            z-index: 2000;
+        /* HEADER */
+        header {
+            background: rgba(6, 9, 24, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            position: fixed; top: 0; width: 100%; z-index: 1000;
         }
-
-        .modal-overlay.active {
-            display: flex;
+        .header-content {
+            max-width: 1200px; margin: 0 auto; padding: 0 20px;
+            display: flex; align-items: center; justify-content: space-between; height: 70px;
         }
-
-        .modal {
-            background: var(--primary-blue);
-            border: 1px solid var(--card-border);
-            border-radius: 16px;
-            padding: 40px;
-            max-width: 500px;
-            width: 90%;
-            text-align: center;
+        .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .logo-icon {
+            width: 40px; height: 40px; background: var(--gradient-violet);
+            border-radius: 8px; display: flex; align-items: center; justify-content: center;
+            font-weight: bold; color: white; box-shadow: 0 0 15px rgba(138, 58, 185, 0.4);
         }
-
-        .modal h3 {
-            font-size: 24px;
-            margin-bottom: 20px;
-            color: var(--accent-violet);
+        .logo-text { font-size: 22px; font-weight: bold; color: var(--text-main); }
+        .nav-links { display: flex; gap: 10px; }
+        .nav-links a {
+            color: var(--text-muted); text-decoration: none; padding: 8px 15px;
+            border-radius: 8px; transition: 0.3s; font-size: 15px;
         }
+        .nav-links a:hover, .nav-links a.active { color: white; background: rgba(138, 58, 185, 0.2); }
 
-        .modal p {
-            color: var(--text-muted);
-            margin-bottom: 30px;
+        /* HERO */
+        .hero {
+            min-height: 80vh; display: flex; align-items: center; justify-content: center;
+            text-align: center; background: var(--gradient-hero); padding: 100px 20px;
         }
-
-        /* Footer */
-        footer {
-            background: rgba(10, 14, 39, 0.95);
-            border-top: 1px solid var(--card-border);
-            padding: 40px 20px;
-            text-align: center;
-            position: relative;
-            z-index: 1;
+        .hero h1 { font-size: 3.5rem; margin-bottom: 20px; background: var(--gradient-blue); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .btn {
+            padding: 12px 30px; border-radius: 10px; text-decoration: none; font-weight: 600;
+            display: inline-block; transition: 0.3s; cursor: pointer; border: none;
         }
+        .btn-primary { background: var(--gradient-violet); color: white; }
+        .btn-secondary { border: 1px solid var(--border); color: white; margin-left: 10px; }
 
-        .footer-content {
-            max-width: 1200px;
-            margin: 0 auto;
+        /* SHOP */
+        section { max-width: 1200px; margin: 0 auto; padding: 60px 20px; }
+        .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+        .card { background: var(--bg-card); padding: 25px; border-radius: 15px; border: 1px solid var(--border); transition: 0.3s; }
+        .card:hover { transform: translateY(-5px); border-color: var(--accent-violet); }
+        .price { font-size: 1.5rem; color: var(--accent-cyan); margin: 15px 0; font-weight: bold; }
+
+        /* CART */
+        .cart-sidebar {
+            position: fixed; right: -400px; top: 0; width: 350px; height: 100%;
+            background: var(--bg-dark); border-left: 1px solid var(--border);
+            z-index: 2000; transition: 0.3s; padding: 20px;
         }
+        .cart-sidebar.active { right: 0; }
+        .cart-item { display: flex; justify-content: space-between; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    </style>
+</head>
+<body>
+    <div class="snowfall" id="snowfall"></div>
+    <header>
+        <div class="header-content">
+            <a href="#" class="logo"><div class="logo-icon">CW</div><span class="logo-text">ComfortWorld</span></a>
+            <nav class="nav-links">
+                <a href="#home" class="active">Главная</a>
+                <a href="#shop">Магазин</a>
+                <a href="#about">О проекте</a>
+                <a href="#rules">Правила</a>
+                <a href="#support">Поддержка</a>
+            </nav>
+            <button class="btn btn-primary" onclick="toggleCart()">🛒 Корзина (<span id="cartCount">0</span>)</button>
+        </div>
+    </header>
 
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            gap: 30px;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-        }
+    <section id="home" class="hero">
+        <div>
+            <div style="color: var(--success); margin-bottom: 10px;">● Онлайн: 127 игроков (Демо)</div>
+            <h1>ТВОЙ МИР. ТВОИ ПРАВИЛА.</h1>
+            <p style="margin-bottom: 30px; color: var(--text-muted);">Лучший зимний Minecraft проект для тебя и твоих друзей.</p>
+            <a href="#shop" class="btn btn-primary">В магазин</a>
+            <a href="#" class="btn btn-secondary">Discord (заменить ссылку)</a>
+        </div>
+    </section>
 
-        .footer-links a {
-            color: var(--text-muted);
-            text-decoration: none;
-            transition: color 0.3s;
-        }
+    <section id="shop">
+        <h2 style="margin-bottom: 40px; text-align: center;">Магазин</h2>
+        <div class="cards-grid">
+            <div class="card"><h3>Vampire</h3><p>Начальный набор</p><div class="price">29 ₽</div><button class="btn btn-primary" onclick="addToCart('Vampire', 29)">В корзину</button></div>
+            <div class="card"><h3>God</h3><p>Божественные силы</p><div class="price">49 ₽</div><button class="btn btn-primary" onclick="addToCart('God', 49)">В корзину</button></div>
+            <div class="card"><h3>Diablo</h3><p>Адский режим</p><div class="price">59 ₽</div><button class="btn btn-primary" onclick="addToCart('Diablo', 59)">В корзину</button></div>
+            <div class="card"><h3>Pegasus</h3><p>Скорость света</p><div class="price">79 ₽</div><button class="btn btn-primary" onclick="addToCart('Pegasus', 79)">В корзину</button></div>
+            <div class="card"><h3>Rabbit</h3><p>Прыгучесть+</p><div class="price">99 ₽</div><button class="btn btn-primary" onclick="addToCart('Rabbit', 99)">В корзину</button></div>
+        </div>
+    </section>
 
-        .footer-links a:hover {
-            color: var(--accent-violet);
-        }
+    <section id="about"><h2>О проекте</h2><p>ComfortWorld - это проект по созданию уютного места для игры в Minecraft. Наша цель — честная и интересная игра.</p></section>
+    <section id="rules"><h2>Правила</h2><p>1. Запрещено использование читов. 2. Уважайте других игроков и администрацию. 3. Играйте честно.</p></section>
+    <section id="support"><h2>Поддержка</h2><p>Если у вас есть вопросы, вы можете связаться с нами в Discord или через систему тикетов.</p></section>
 
-        .footer-copy {
-            color: var(--text-muted);
-            font-size: 14px;
-        }
+    <div class="cart-sidebar" id="cartSidebar">
+        <h2>Корзина</h2>
+        <div id="cartItems" style="margin: 20px 0;"></div>
+        <div style="font-size: 1.2rem; margin-bottom: 20px;">Итого: <span id="cartTotal">0</span> ₽</div>
+        <button class="btn btn-primary" style="width: 100%;" onclick="checkout()">Оформить (Демо)</button>
+        <button class="btn btn-secondary" style="width: 100%; margin: 10px 0 0 0;" onclick="toggleCart()">Закрыть</button>
+    </div>
 
-        /* Responsive */
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 32px;
-            }
-
-            .hero p {
-                font-size: 16px;
-            }
-
-            .nav-links {
-                display: none;
-            }
-
-            .categories, .products-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .section-title {
-                font-size: 28px;
-            }
-
-            .hero-buttons {
-                flex-direction: column;
-                align-items: center;
-            }
-        }
-
-        /* Animations */
-        .fade-in {
-            opacity: 0;
-            transform: translateY(20px);
-            animation: fadeIn 0.6s forwards;
-        }
-
-        @keyframes fadeIn {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .stagger-1 { animation-delay: 0.1s; }
-        .stagger-2 { animation-delay: 0.2s; }
-        .stagger-3 { animation-delay: 0.3s; }
-        .stagger-4 { animation-delay: 0.4s; }
-        .stagger-5 { animation-delay: 0.5s; }
-    style>
-head>
-body>
-    div id="snowfall">div>
-    div class="stars">div>
-
-    nav>
-        div class="nav-container">
-            a href="#" class="logo">
-                div class="logo-icon">i class="fas fa-cube">/i>div>
-                span class="logo-text">ComfortWorldspan>
-            a>
-            ul class="nav-links">
-                li>a href="#home">Главная/li>
-                li>a href="#shop">Магазин/li>
-                li>a href="#about">О проекте/li>
-                li>a href="#rules">Правила/li>
-                li>a href="#support">Поддержка/li>
-            ul>
-            div class="nav-right">
-                div class="online-indicator">
-                    div class="online-dot">/div>
-                    span>127 онлайнspan>
-                div>
-                button class="cart-btn" onclick="toggleCart()">
-                    i class="fas fa-shopping-cart">/i>
-                    span class="cart-count" id="cartCount">0span>
-                button>
-            div>
-        div>
-    nav>
-
-    main>
-        section class="hero" id="home">
-            h1 class="fade-in">ТВОЙ МИР. ТВОИ ПРАВИЛА.h1>
-            p class="fade-in stagger-1">Добро пожаловать в ComfortWorld — лучший Minecraft сервер с уникальными привилегиями, щедрыми сундуками и крутыми услугами!p>
-            div class="hero-buttons fade-in stagger-2">
-                a href="#shop" class="btn btn-primary">
-                    i class="fas fa-shopping-bag">/i>
-                    Перейти в магазинa>
-                a href="https://discord.gg/YOUR_INVITE_LINK" target="_blank" class="btn btn-discord" id="discordLink">
-                    i class="fab fa-discord">/i>
-                    Discorda>
-                    span class="note-link">* Замените ссылку на свою
-                a>
-            div>
-        section>
-
-        section class="section" id="categories">
-            h2 class="section-title fade-in">Категорииh2>
-            div class="categories">
-                div class="category-card fade-in stagger-1">
-                    span class="category-icon">i class="fas fa-crown">/i>span>
-                    h3>Привилегииh3>
-                    p>Уникальные возможности и преимущества на сервереp>
-                div>
-                div class="category-card fade-in stagger-2">
-                    span class="category-icon">i class="fas fa-box-open">/i>span>
-                    h3>Сундукиh3>
-                    p>Редкие ресурсы и ценные предметы в сундукахp>
-                div>
-                div class="category-card fade-in stagger-3">
-                    span class="category-icon">i class="fas fa-wand-magic-sparkles">/i>span>
-                    h3>Услугиh3>
-                    p>Помощь с постройками, настройкой и поддержкойp>
-                div>
-            div>
-        section>
-
-        section class="section" id="shop">
-            h2 class="section-title fade-in">Магазин привилегийh2>
-            div class="shop-controls">
-                input type="text" class="search-box" placeholder="Поиск привилегий..." id="searchBox" oninput="filterProducts()">
-                button class="filter-btn active" onclick="filterByCategory('all', this)">Всеbutton>
-                button class="filter-btn" onclick="filterByCategory('privilege', this)">Привилегииbutton>
-                button class="filter-btn" onclick="filterByCategory('chest', this)">Сундукиbutton>
-                button class="filter-btn" onclick="filterByCategory('service', this)">Услугиbutton>
-            div>
-            div class="products-grid" id="productsGrid">
-                div class="product-card fade-in stagger-1" data-category="privilege" data-name="Vampire">
-                    div class="product-icon vampire">i class="fas fa-bat">/i>div>
-                    div class="product-name">Vampirediv>
-                    div class="product-desc">Ночной охотник с уникальными способностями и привилегиями. Доступ к /warp vampire и /kit vampirediv>
-                    div class="product-price">29 ₽div>
-                    button class="btn btn-primary btn-sm" onclick="addToCart('Vampire', 29, 'vampire')">
-                        i class="fas fa-cart-plus">/i>
-                        В корзинуbutton>
-                div>
-                div class="product-card fade-in stagger-2" data-category="privilege" data-name="God">
-                    div class="product-icon god">i class="fas fa-star">/i>div>
-                    div class="product-name">Goddiv>
-                    div class="product-desc">Божественная сила! Максимальные возможности, полёт, креатив и эксклюзивный /kit goddiv>
-                    div class="product-price">49 ₽div>
-                    button class="btn btn-primary btn-sm" onclick="addToCart('God', 49, 'god')">
-                        i class="fas fa-cart-plus">/i>
-                        В корзинуbutton>
-                div>
-                div class="product-card fade-in stagger-3" data-category="privilege" data-name="Diablo">
-                    div class="product-icon diablo">i class="fas fa-fire">/i>div>
-                    div class="product-name">Diablodiv>
-                    div class="product-desc">Адская мощь! Уникальные заклинания, /warp diablo и /kit diablo для настоящих воиновdiv>
-                    div class="product-price">59 ₽div>
-                    button class="btn btn-primary btn-sm" onclick="addToCart('Diablo', 59, 'diablo')">
-                        i class="fas fa-cart-plus">/i>
-                        В корзинуbutton>
-                div>
-                div class="product-card fade-in stagger-4" data-category="privilege" data-name="Pegasus">
-                    div class="product-icon pegasus">i class="fas fa-horse">/i>div>
-                    div class="product-name">Pegasusdiv>
-                    div class="product-desc">Небесный всадник! Полёт на крылатом коне, /warp pegasus и /kit pegasusdiv>
-                    div class="product-price">79 ₽div>
-                    button class="btn btn-primary btn-sm" onclick="addToCart('Pegasus', 79, 'pegasus')">
-                        i class="fas fa-cart-plus">/i>
-                        В корзинуbutton>
-                div>
-                div class="product-card fade-in stagger-5" data-category="privilege" data-name="Rabbit">
-                    div class="product-icon rabbit">i class="fas fa-paw">/i>div>
-                    div class="product-name">Rabbitdiv>
-                    div class="product-desc">Быстрый кролик! Ускорение, /warp rabbit, /kit rabbit и уникальные частицыdiv>
-                    div class="product-price">99 ₽div>
-                    button class="btn btn-primary btn-sm" onclick="addToCart('Rabbit', 99, 'rabbit')">
-                        i class="fas fa-cart-plus">/i>
-                        В корзинуbutton>
-                div>
-            div>
-
-            div class="cart-container" id="cartContainer">
-                div class="cart-header">
-                    h3>i class="fas fa-shopping-cart">/i> Корзинаh3>
-                    button class="btn btn-danger btn-sm" onclick="toggleCart()">
-                        i class="fas fa-times">/i> Закрытьbutton>
-                div>
-                div class="cart-items" id="cartItems">div>
-                div class="cart-total" id="cartTotal">Итого: 0 ₽div>
-                button class="checkout-btn" onclick="checkout()">
-                    i class="fas fa-credit-card">/i>
-                    Оформить заказ (демо)button>
-            div>
-        section>
-
-        section class="section" id="about">
-            h2 class="section-title fade-in">О проектеh2>
-            div class="info-section fade-in">
-                h3>Добро пожаловать в ComfortWorld!h3>
-                p>ComfortWorld — это уникальный Minecraft сервер, созданный с любовью к деталям и вниманием к каждому игроку. Мы стремимся предоставить лучший игровой опыт с уникальными механиками, дружелюбным сообществом и честной игровой средой.p>
-                p>Наш сервер работает на мощном оборудовании, что обеспечивает стабильную игру без лагов. Мы регулярно обновляем контент и добавляем новые возможности, основываясь на пожеланиях нашего сообщества.p>
-                p>Мы открыты для обратной связи и всегда рады новым идеям от наших игроков. Присоединяйтесь к нашему Discord для общения с сообществом и получения последних новостей!p>
-            div>
-        section>
-
-        section class="section" id="rules">
-            h2 class="section-title fade-in">Правила сервераh2>
-            div class="info-section fade-in">
-                h3>Основные правилаh3>
-                ul>
-                    li>Уважайте всех игроков и не допускайте оскорблений, расизма или дискриминации
-                    li>Запрещено использование читов, хаков, макросов и сторонних программ, дающих преимущество
-                    li>Не гриферьте и не разрушайте постройки других игроков без разрешения
-                    li>Запрещена реклама других серверов и ресурсов
-                    li>Соблюдайте правила чата: не спамьте, не флудите, используйте русский или английский язык
-                    li>Багоюз (эксплуатация ошибок) карается временным баном
-                    li>Администрация оставляет за собой право принимать окончательные решения
-                    li>Спорные вопросы решаются через Discord или тикеты в игре
-                    li>Нарушение правил может привести к предупреждению, муту или бану
-                    li>Играйте честно и получайте удовольствие от игры!
-                ul>
-            div>
-        section>
-
-        section class="section" id="support">
-            h2 class="section-title fade-in">Поддержкаh2>
-            div class="info-section fade-in">
-                h3>Как получить помощь?h3>
-                p>Мы всегда готовы помочь вам с любыми вопросами! Выберите удобный способ связи:p>
-                ul>
-                    li>Напишите в наш Discord-сервер: перейдите по ссылке в разделе "Discord" на нашем сайте
-                    li>Создайте тикет прямо в игре с помощью команды /ticket
-                    li>Отправьте письмо на поддержку: support@comfortworld.ru (в разработке)
-                    li>Про frequently задаваемые вопросы в нашем Discord
-                    li>Время ответа поддержки: обычно до 24 часов
-                ul>
-                p style="margin-top: 20px; font-style: italic; color: var(--accent-violet);">Примечание: Это демонстрационный сайт. Для реальных платежей и поддержки настройте интеграцию с платёжными системами и сервисами поддержки.p>
-            div>
-        section>
-    main>
-
-    div class="modal-overlay" id="checkoutModal">
-        div class="modal">
-            i class="fas fa-check-circle" style="font-size: 48px; color: var(--success); margin-bottom: 20px; display: block;">/i>
-            h3>Заказ оформлен! (Демо)h3>
-            p>Это демонстрационное оформление заказа. Реальные платежи не обрабатываются. Для подключения настоящей платёжной системы обратитесь к разработчику.p>
-            p>Спасибо за покупку в ComfortWorld! Спасибо, что выбираете нас!p>
-            button class="btn btn-primary" onclick="closeModal()">
-                i class="fas fa-thumbs-up">/i>
-                Понятноbutton>
-        div>
-    div>
-
-    footer>
-        div class="footer-content">
-            div class="footer-links">
-                a href="#home">Главнаяa>
-                a href="#shop">Магазина>
-                a href="#about">О проектеa>
-                a href="#rules">Правилаa>
-                a href="#support">Поддержкаa>
-            div>
-            p class="footer-copy">2024 ComfortWorld. Все права защищены. Сделано с i class="fas fa-heart" style="color: var(--accent-violet);">/i> для Minecraft-сообщества.p>
-        div>
-    footer>
-
-    script>
-        // Cart state
+    <script>
         let cart = [];
-
-        // Snowfall
-        function createSnowfall() {
-            const snowfall = document.getElementById('snowfall');
-            const snowflake = document.createElement('div');
-            snowflake.classList.add('snowflake');
-            snowflake.textContent = '❄';
-            snowflake.style.left = Math.random() * 100 + 'vw';
-            snowflake.style.animationDuration = Math.random() * 3 + 2 + 's';
-            snowflake.style.opacity = Math.random() * 0.6 + 0.2;
-            snowflake.style.fontSize = Math.random() * 10 + 10 + 'px';
-            snowfall.appendChild(snowflake);
-            setTimeout(() => snowflake.remove(), 5000);
-        }
-
-        setInterval(createSnowfall, 200);
-
-        // Stars
-        function createStars() {
-            const starsContainer = document.querySelector('.stars');
-            for (let i = 0; i 50; i++) {
-                const star = document.createElement('div');
-                star.classList.add('star');
-                star.style.left = Math.random() * 100 + '%';
-                star.style.top = Math.random() * 100 + '%';
-                star.style.animationDelay = Math.random() * 3 + 's';
-                starsContainer.appendChild(star);
-            }
-        }
-
-        createStars();
-
-        // Cart functions
-        function addToCart(name, price, icon) {
-            const existing = cart.find(item => item.name === name);
-            if (existing) {
-                existing.quantity++;
-            } else {
-                cart.push({ name, price, icon, quantity: 1 });
-            }
+        function addToCart(name, price) {
+            cart.push({name, price});
             updateCart();
-            showToast('добавлено в корзину!' + name + '');
         }
-
         function updateCart() {
-            const cartItems = document.getElementById('cartItems');
-            const cartCount = document.getElementById('cartCount');
-            const cartTotal = document.getElementById('cartTotal');
-
-            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
-            cartCount.textContent = totalItems;
-
-            if (cart.length === 0) {
-                cartItems.innerHTML = 'div>Корзина пуста. /div>';
-                cartTotal.textContent = 'Итого: 0 ₽';
-                return;
-            }
-
-            let html = '';
+            const itemsDiv = document.getElementById('cartItems');
+            itemsDiv.innerHTML = '';
             let total = 0;
-
             cart.forEach((item, index) => {
-                total += item.price * item.quantity;
-                html += `div class="cart-item">
-                    div class="cart-item-info">
-                        div class="cart-item-icon product-icon ${item.icon}" style="width:40px;height:40px;font-size:18px;">i class="fas fa-${getIconClass(item.icon)}">/i>div>
-                        div>
-                            strong>item.name/strong>br>
-                            span style="color: var(--success);">item.price ₽span>
-                        div>
-                    div>
-                    div class="quantity-controls">
-                        button class="qty-btn" onclick="changeQuantity(${index}, -1)">-/button>
-                        span>item.quantity/span>
-                        button class="qty-btn" onclick="changeQuantity(${index}, 1)">+/button>
-                    div>
-                    button class="btn btn-danger btn-sm" onclick="removeFromCart(${index})">i class="fas fa-trash">/i>button>
-                div>`;
+                total += item.price;
+                itemsDiv.innerHTML += `<div class="cart-item"><span>${item.name}</span><span>${item.price} ₽ <button onclick="removeItem(${index})">x</button></span></div>`;
             });
-
-            cartItems.innerHTML = html;
-            cartTotal.textContent = `Итого: ${total} ₽`;
+            document.getElementById('cartCount').innerText = cart.length;
+            document.getElementById('cartTotal').innerText = total;
         }
+        function removeItem(index) { cart.splice(index, 1); updateCart(); }
+        function toggleCart() { document.getElementById('cartSidebar').classList.toggle('active'); }
+        function checkout() { alert('Демо-заказ оформлен! Сумма: ' + document.getElementById('cartTotal').innerText + ' ₽'); cart = []; updateCart(); toggleCart(); }
 
-        function getIconClass(icon) {
-            const icons = {
-                vampire: 'bat',
-                god: 'star',
-                diablo: 'fire',
-                pegasus: 'horse',
-                rabbit: 'paw'
-            };
-            return icons[icon] || 'cube';
+        function createSnow() {
+            const snowfall = document.getElementById('snowfall');
+            const flake = document.createElement('div');
+            flake.className = 'snowflake';
+            flake.innerText = '❄';
+            flake.style.left = Math.random() * 100 + 'vw';
+            flake.style.animationDuration = Math.random() * 3 + 2 + 's';
+            flake.style.fontSize = Math.random() * 10 + 10 + 'px';
+            snowfall.appendChild(flake);
+            setTimeout(() => flake.remove(), 5000);
         }
-
-        function changeQuantity(index, delta) {
-            cart[index].quantity += delta;
-            if (cart[index].quantity   0) {
-                cart.splice(index, 1);
-            }
-            updateCart();
-        }
-
-        function removeFromCart(index) {
-            cart.splice(index, 1);
-            updateCart();
-        }
-
-        function toggleCart() {
-            const cartContainer = document.getElementById('cartContainer');
-            cartContainer.classList.toggle('active');
-            cartContainer.scrollIntoView({ behavior: 'smooth' });
-        }
-
-        function checkout() {
-            if (cart.length === 0) {
-                showToast('Корзина пуста!');
-                return;
-            }
-            document.getElementById('checkoutModal').classList.add('active');
-        }
-
-        function closeModal() {
-            document.getElementById('checkoutModal').classList.remove('active');
-            cart = [];
-            updateCart();
-        }
-
-        // Search and filter
-        function filterProducts() {
-            const searchTerm = document.getElementById('searchBox').value.toLowerCase();
-            const products = document.querySelectorAll('.product-card');
-
-            products.forEach(product => {
-                const name = product.dataset.name.toLowerCase();
-                if (name.includes(searchTerm)) {
-                    product.style.display = 'block';
-                } else {
-                    product.style.display = 'none';
-                }
-            });
-        }
-
-        function filterByCategory(category, btn) {
-            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-
-            const products = document.querySelectorAll('.product-card');
-            products.forEach(product => {
-                if (category === 'all' || product.dataset.category === category) {
-                    product.style.display = 'block';
-                } else {
-                    product.style.display = 'none';
-                }
-            });
-        }
-
-        // Toast notification
-        function showToast(message) {
-            let toast = document.getElementById('toast');
-            if (!toast) {
-                toast = document.createElement('div');
-                toast.id = 'toast';
-                toast.style.cssText = `
-                    position: fixed;
-                    bottom: 20px;
-                    right: 20px;
-                    background: var(--btn-primary);
-                    color: white;
-                    padding: 12px 24px;
-                    border-radius: 8px;
-                    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-                    z-index: 3000;
-                    animation: fadeIn 0.3s;
-                `;
-                document.body.appendChild(toast);
-            }
-            toast.textContent = message;
-            setTimeout(() => toast.remove(), 2000);
-        }
-
-        // Smooth scroll
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth' });
-                }
-            });
-        });
-    script>
-body>
-html>
+        setInterval(createSnow, 200);
+    </script>
+</body>
+</html>
