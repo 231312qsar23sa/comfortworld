@@ -1,413 +1,14 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ComfortWorld — Твой Мир, Твои Правила</title>
-    <style>
-        :root {
-            --primary-red: #ff3e3e;
-            --primary-red-glow: rgba(255, 62, 62, 0.6);
-            --accent-blue: #00d2ff;
-            --accent-blue-glow: rgba(0, 210, 255, 0.5);
-            --glass-bg: rgba(13, 17, 34, 0.75);
-            --glass-border: rgba(138, 58, 185, 0.3);
-            --text-white: #ffffff;
-            --text-muted: #b0b0cc;
-            --bg-deep: #060918;
-            --font-main: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        body {
-            background-color: var(--bg-deep);
-            color: var(--text-white);
-            font-family: var(--font-main);
-            overflow-x: hidden;
-            background: radial-gradient(circle at 50% 50%, #1a1a3a 0%, #060918 100%);
-            background-attachment: fixed;
-            min-height: 100vh;
-        }
-
-        .bg-scene {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            z-index: -1;
-            overflow: hidden;
-            pointer-events: none;
-        }
-
-        .bg-castle {
-            position: absolute;
-            right: 5%; bottom: 10%;
-            width: 500px; height: 500px;
-            opacity: 0.3;
-            filter: drop-shadow(0 0 20px var(--accent-blue-glow));
-        }
-
-        .snow {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background-image: radial-gradient(circle, #fff 1px, transparent 1px);
-            background-size: 50px 50px;
-            animation: snowFall 10s linear infinite;
-            opacity: 0.1;
-        }
-
-        @keyframes snowFall {
-            from { transform: translateY(0); }
-            to { transform: translateY(50px); }
-        }
-
-        .container { max-width: 1400px; margin: 0 auto; padding: 0 20px; }
-
-        header {
-            padding: 20px 0;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: rgba(6, 9, 24, 0.85);
-            backdrop-filter: blur(15px);
-            border-bottom: 1px solid var(--glass-border);
-        }
-
-        .header-left .logo {
-            display: flex; align-items: center; gap: 10px;
-            font-weight: bold; font-size: 24px; text-transform: uppercase;
-            color: var(--accent-blue);
-            text-shadow: 0 0 15px var(--accent-blue-glow);
-            text-decoration: none;
-        }
-
-        .nav-center ul {
-            display: flex; list-style: none; gap: 30px;
-        }
-
-        .nav-center a {
-            color: var(--text-white); text-decoration: none; font-size: 15px;
-            transition: color 0.3s;
-            opacity: 0.8;
-            font-weight: 500;
-        }
-
-        .nav-center a:hover { opacity: 1; color: var(--accent-blue); }
-
-        .header-right { display: flex; align-items: center; gap: 20px; }
-
-        .online-status {
-            display: flex; align-items: center; gap: 8px; font-size: 14px;
-            background: rgba(255,255,255,0.05); padding: 5px 12px; border-radius: 20px;
-        }
-
-        .online-dot { width: 8px; height: 8px; background: #00ff00; border-radius: 50%; box-shadow: 0 0 8px #00ff00; }
-
-        .cart-btn {
-            background: var(--primary-red);
-            border: none; padding: 10px 22px; color: white; border-radius: 5px;
-            cursor: pointer; font-weight: bold; transition: 0.3s;
-            box-shadow: 0 0 20px var(--primary-red-glow);
-        }
-
-        .cart-btn:hover { transform: translateY(-2px); box-shadow: 0 0 30px var(--primary-red-glow); }
-
-        .hero { padding: 120px 0; display: flex; align-items: center; min-height: 85vh; gap: 40px; }
-        .hero-text { flex: 1.2; }
-        .hero-image-side { flex: 1; position: relative; display: flex; justify-content: center; align-items: center; }
-
-        .welcome-badge {
-            background: rgba(255, 62, 62, 0.15);
-            border-left: 4px solid var(--primary-red);
-            padding: 6px 16px; font-size: 12px; font-weight: 800;
-            display: inline-block; margin-bottom: 24px; letter-spacing: 1px;
-        }
-
-        .hero h1 { font-size: 85px; line-height: 1; margin-bottom: 24px; font-style: italic; font-weight: 900; }
-        .hero h1 span.red { color: var(--primary-red); text-shadow: 0 0 25px var(--primary-red-glow); }
-        .hero p { color: var(--text-muted); font-size: 20px; max-width: 550px; margin-bottom: 48px; line-height: 1.5; }
-
-        .hero-btns { display: flex; gap: 24px; }
-        .btn-main {
-            padding: 18px 40px; border-radius: 6px; text-decoration: none; font-weight: bold; transition: 0.3s;
-            display: inline-block; text-align: center;
-        }
-        .btn-primary { background: var(--primary-red); color: white; box-shadow: 0 0 20px var(--primary-red-glow); }
-        .btn-discord { background: #5865F2; color: white; border: 1px solid rgba(255,255,255,0.1); }
-        .btn-main:hover { transform: scale(1.05); }
-
-        .features-grid {
-            display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: -60px;
-            position: relative; z-index: 10;
-        }
-        .feature-card {
-            background: var(--glass-bg); border: 1px solid var(--glass-border);
-            padding: 35px; border-radius: 18px; backdrop-filter: blur(12px);
-            display: flex; align-items: center; gap: 25px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-        }
-        .feature-icon { font-size: 38px; filter: drop-shadow(0 0 10px rgba(255,255,255,0.3)); }
-
-        .shop-section { padding: 100px 0; display: grid; grid-template-columns: 300px 1fr; gap: 50px; }
-
-        .sidebar-card {
-            background: var(--glass-bg); border: 1px solid var(--glass-border);
-            padding: 30px; border-radius: 20px; height: fit-content;
-            backdrop-filter: blur(10px);
-        }
-
-        .category-list { list-style: none; margin-top: 25px; }
-        .category-item {
-            padding: 14px 22px; margin-bottom: 12px; border-radius: 10px; cursor: pointer;
-            transition: 0.3s; background: rgba(255,255,255,0.03); border: 1px solid transparent;
-        }
-        .category-item:hover { background: rgba(255,255,255,0.08); }
-        .category-item.active { 
-            background: var(--primary-red); 
-            box-shadow: 0 0 15px var(--primary-red-glow); 
-            border-color: rgba(255,255,255,0.2);
-        }
-
-        .catalog-header {
-            display: flex; justify-content: space-between; align-items: center; margin-bottom: 35px;
-            background: var(--glass-bg); border: 1px solid var(--glass-border);
-            padding: 25px 35px; border-radius: 20px; backdrop-filter: blur(10px);
-        }
-
-        .search-box input {
-            background: rgba(0,0,0,0.4); border: 1px solid var(--glass-border);
-            padding: 12px 25px; border-radius: 25px; color: white; width: 280px;
-            outline: none; transition: 0.3s;
-        }
-        .search-box input:focus { border-color: var(--accent-blue); box-shadow: 0 0 10px var(--accent-blue-glow); }
-
-        .products-grid {
-            display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 25px;
-        }
-
-        .product-card {
-            background: var(--glass-bg); border: 1px solid var(--glass-border);
-            border-radius: 18px; overflow: hidden; transition: 0.3s;
-            display: flex; flex-direction: column; backdrop-filter: blur(5px);
-        }
-        .product-card:hover { transform: translateY(-8px); border-color: var(--accent-blue); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
-
-        .product-img {
-            height: 200px; background: #1a1f35; position: relative;
-            display: flex; align-items: center; justify-content: center;
-        }
-        .product-info { padding: 20px; flex-grow: 1; display: flex; flex-direction: column; }
-        .product-name { font-weight: 800; margin-bottom: 8px; font-size: 18px; }
-        .product-desc { font-size: 13px; color: var(--text-muted); margin-bottom: 18px; line-height: 1.4; }
-        .product-bottom { margin-top: auto; display: flex; justify-content: space-between; align-items: center; }
-        .product-price { color: var(--accent-blue); font-weight: 900; font-size: 18px; }
-
-        .btn-buy {
-            background: var(--primary-red); border: none; padding: 10px 18px;
-            color: white; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: bold;
-            transition: 0.3s;
-        }
-        .btn-buy:hover { box-shadow: 0 0 15px var(--primary-red-glow); }
-
-        #cart-modal {
-            position: fixed; top: 0; right: -450px; width: 450px; height: 100vh;
-            background: rgba(6, 9, 24, 0.95); border-left: 1px solid var(--glass-border);
-            z-index: 1000; transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1); padding: 40px; 
-            box-shadow: -15px 0 40px rgba(0,0,0,0.8); backdrop-filter: blur(20px);
-        }
-        #cart-modal.open { right: 0; }
-        .cart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
-        .cart-item { display: flex; gap: 20px; margin-bottom: 25px; align-items: center; padding-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.05); }
-        .cart-total { margin-top: 40px; border-top: 2px solid var(--glass-border); padding-top: 25px; font-size: 24px; font-weight: bold; text-align: right; }
-
-        .audio-toggle {
-            position: fixed; bottom: 30px; left: 30px;
-            background: var(--glass-bg); padding: 12px 24px; border-radius: 35px;
-            cursor: pointer; display: flex; align-items: center; gap: 12px; font-size: 14px;
-            border: 1px solid var(--glass-border); backdrop-filter: blur(10px); z-index: 100;
-            transition: 0.3s;
-        }
-        .audio-toggle:hover { background: rgba(255,255,255,0.1); }
-
-        .toast {
-            position: fixed; bottom: 30px; right: 30px; background: var(--primary-red);
-            padding: 18px 30px; border-radius: 12px; transform: translateX(200%); transition: 0.5s;
-            z-index: 2000; box-shadow: 0 0 25px var(--primary-red-glow); font-weight: bold;
-        }
-        .toast.show { transform: translateX(0); }
-
-        @media (max-width: 1100px) {
-            .shop-section { grid-template-columns: 1fr; }
-            .features-grid { grid-template-columns: 1fr; margin-top: 30px; }
-            .hero { flex-direction: column; text-align: center; padding: 60px 0; }
-            .hero h1 { font-size: 55px; }
-            .nav-center { display: none; }
-            .hero-text { flex: 1; }
-        }
-    </style>
-</head>
-<body>
-
-<div class="bg-scene">
-    <div class="snow"></div>
-    <svg class="bg-castle" viewBox="0 0 100 100">
-        <defs>
-            <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" style="stop-color:#2a2a4a;stop-opacity:1" />
-                <stop offset="100%" style="stop-color:#060918;stop-opacity:1" />
-            </linearGradient>
-        </defs>
-        <rect x="15" y="45" width="70" height="40" fill="url(#grad)" />
-        <rect x="25" y="20" width="12" height="40" fill="#1a1a3a" />
-        <rect x="63" y="20" width="12" height="40" fill="#1a1a3a" />
-        <polygon points="25,20 31,10 37,20" fill="#2a2a4a" />
-        <polygon points="63,20 69,10 75,20" fill="#2a2a4a" />
-        <rect x="44" y="65" width="12" height="20" fill="#00d2ff" opacity="0.6" />
-    </svg>
-</div>
-
-<header>
-    <div class="container" style="display: flex; width: 100%; justify-content: space-between; align-items: center;">
-        <div class="header-left">
-            <a href="#" class="logo">
-                <span>❄ ComfortWorld</span>
-            </a>
-        </div>
-        <nav class="nav-center">
-            <ul>
-                <li><a href="#hero">Главная</a></li>
-                <li><a href="#shop">Магазин</a></li>
-                <li><a href="#about">О проекте</a></li>
-                <li><a href="#rules">Правила</a></li>
-                <li><a href="#support">Поддержка</a></li>
-            </ul>
-        </nav>
-        <div class="header-right">
-            <div class="online-status">
-                <div class="online-dot"></div>
-                <span>142/1000</span>
-            </div>
-            <button class="cart-btn" onclick="toggleCart()">Корзина (<span id="cart-count">0</span>)</button>
-        </div>
-    </div>
-</header>
-
-<div class="container">
-    <section class="hero" id="hero">
-        <div class="hero-text">
-            <div class="welcome-badge">WELCOME TO COMFORTWORLD</div>
-            <h1>ТВОЙ МИР.<br><span class="red">ТВОИ ПРАВИЛА.</span></h1>
-            <p>Стань легендой нашего сервера. Уникальные возможности, стабильный пинг и лучшее сообщество ждут тебя прямо сейчас.</p>
-            <div class="hero-btns">
-                <a href="#shop" class="btn-main btn-primary">Перейти в магазин</a>
-                <a href="#" class="btn-main btn-discord" onclick="alert('Discord Placeholder')">Наш Discord</a>
-            </div>
-        </div>
-        <div class="hero-image-side">
-            <div style="font-size: 140px; text-shadow: 0 0 40px var(--accent-blue-glow); color: var(--accent-blue); font-family: 'Courier New', Courier, monospace; font-weight: bold; letter-spacing: -10px;">CW</div>
-            <div style="position: absolute; right: -20px; bottom: 0; font-size: 180px; filter: drop-shadow(0 0 25px var(--primary-red-glow)); transform: scaleX(-1);">🧛‍♂️</div>
-        </div>
-    </section>
-
-    <div class="features-grid">
-        <div class="feature-card">
-            <div class="feature-icon">⚡</div>
-            <div>
-                <div style="font-weight: bold; font-size: 18px;">Быстрый сервер</div>
-                <div style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">Стабильный онлайн 24/7</div>
-            </div>
-        </div>
-        <div class="feature-card">
-            <div class="feature-icon">👑</div>
-            <div>
-                <div style="font-weight: bold; font-size: 18px;">Уникальные привилегии</div>
-                <div style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">Выбирай свой уровень</div>
-            </div>
-        </div>
-        <div class="feature-card">
-            <div class="feature-icon">🎧</div>
-            <div>
-                <div style="font-weight: bold; font-size: 18px;">Отличная поддержка</div>
-                <div style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">Мы всегда поможем</div>
-            </div>
-        </div>
-    </div>
-
-    <section class="shop-section" id="shop">
-        <aside class="sidebar">
-            <div class="sidebar-card">
-                <h3 style="font-size: 20px;">Категории</h3>
-                <ul class="category-list">
-                    <li class="category-item active" onclick="filterCategory('all', this)">Все товары</li>
-                    <li class="category-item" onclick="filterCategory('privilege', this)">Привилегии</li>
-                    <li class="category-item" onclick="filterCategory('case', this)">Сундуки</li>
-                    <li class="category-item" onclick="filterCategory('service', this)">Услуги</li>
-                </ul>
-                <div style="margin-top: 50px; padding: 25px; background: rgba(88, 101, 242, 0.1); border-radius: 15px; border: 1px solid rgba(88, 101, 242, 0.3); text-align: center;">
-                    <div style="font-weight: bold; margin-bottom: 10px; font-size: 16px;">Сообщество</div>
-                    <div style="font-size: 12px; margin-bottom: 20px; color: var(--text-muted);">Присоединяйся к нашему Discord серверу!</div>
-                    <button class="btn-main btn-discord" style="width: 100%; padding: 12px; font-size: 13px;">Войти</button>
-                </div>
-            </div>
-        </aside>
-
-        <main class="catalog">
-            <div class="catalog-header">
-                <div style="display: flex; align-items: center; gap: 18px;">
-                    <span style="font-size: 30px;">💎</span>
-                    <div>
-                        <h2 id="current-category-name" style="font-size: 24px;">Привилегии</h2>
-                        <div style="font-size: 13px; color: var(--text-muted);">Эксклюзивные статусы для лучшей игры</div>
-                    </div>
-                </div>
-                <div class="search-box">
-                    <input type="text" placeholder="Поиск по названию..." oninput="handleSearch(this.value)">
-                </div>
-            </div>
-
-            <div class="products-grid" id="products-container">
-                <!-- Data-driven injection -->
-            </div>
-        </main>
-    </section>
-</div>
-
-<div id="cart-modal">
-    <div class="cart-header">
-        <h2 style="font-size: 28px;">Ваша корзина</h2>
-        <button onclick="toggleCart()" style="background: none; border: none; color: white; cursor: pointer; font-size: 32px; opacity: 0.6;">&times;</button>
-    </div>
-    <div id="cart-items" style="max-height: 60vh; overflow-y: auto;">
-        <!-- Items go here -->
-    </div>
-    <div class="cart-total">
-        <span style="font-weight: normal; font-size: 18px; color: var(--text-muted); margin-right: 10px;">К оплате:</span>
-        <span id="total-price">0</span> ₽
-    </div>
-    <button class="btn-main btn-primary" style="width: 100%; margin-top: 40px; font-size: 18px; padding: 20px;">Перейти к оплате</button>
-</div>
-
-<div class="audio-toggle" onclick="toggleAudio()">
-    <span id="audio-icon" style="font-size: 20px;">🔇</span>
-    <span id="audio-status">Звук выключен</span>
-</div>
-
-<div class="toast" id="toast">✅ Товар добавлен в корзину!</div>
-
-<script>
-    const products = [
-        { id: 1, name: 'Vampire', price: 29, cat: 'privilege', icon: '🧛‍♂️', color: '#9c27b0', desc: 'Пурпурный вампир и вечная луна' },
-        { id: 2, name: 'God', price: 49, cat: 'privilege', icon: '👑', color: '#ffc107', desc: 'Золотая корона высших богов' },
-        { id: 3, name: 'Diablo', price: 59, cat: 'privilege', icon: '👹', color: '#f44336', desc: 'Красный демон с острыми рогами' },
-        { id: 4, name: 'Pegas', price: 79, cat: 'privilege', icon: '🦄', color: '#2196f3', desc: 'Белый крылатый единорог на синем' },
-        { id: 5, name: 'Rabbit', price: 99, cat: 'privilege', icon: '🐰', color: '#e91e63', desc: 'Милый белый кролик на сиреневом' },
-        { id: 6, name: 'Elite', price: 149, cat: 'privilege', icon: '🎖️', color: '#4caf50', desc: 'Статус элитного воина империи' },
-        { id: 7, name: 'Titan', price: 199, cat: 'privilege', icon: '⚔️', color: '#ff5722', desc: 'Сила титанов в твоих руках' },
-        { id: 8, name: 'Legend Case', price: 25, cat: 'case', icon: '🎁', color: '#673ab7', desc: 'Шанс на выпадение легендарки' },
-        { id: 9, name: 'Resource Pack', price: 15, cat: 'service', icon: '⚒️', color: '#607d8b', desc: 'Набор базовых ресурсов' },
-        { id: 10, name: 'Fly Mode', price: 45, cat: 'service', icon: '🦅', color: '#03a9f4', desc: 'Возможность летать по миру' }
+const products = [
+        { id: 1, name: 'Vampire', price: 29, cat: 'privilege', icon: '🧛‍♂️', color: '#9c27b0', desc: 'Purple vampire with eternal moon powers', rank: 'Starter' },
+        { id: 2, name: 'God', price: 49, cat: 'privilege', icon: '👑', color: '#ffc107', desc: 'Golden crown of the supreme gods', rank: 'Elite' },
+        { id: 3, name: 'Diablo', price: 59, cat: 'privilege', icon: '👹', color: '#f44336', desc: 'Red demon with sharp horns', rank: 'Elite' },
+        { id: 4, name: 'Pegasus', price: 79, cat: 'privilege', icon: '🦄', color: '#2196f3', desc: 'White winged unicorn on blue', rank: 'Premium' },
+        { id: 5, name: 'Rabbit', price: 99, cat: 'privilege', icon: '🐰', color: '#e91e63', desc: 'Cute white rabbit on lavender', rank: 'Premium' },
+        { id: 6, name: 'Elite', price: 149, cat: 'privilege', icon: '🎖️', color: '#4caf50', desc: 'Elite warrior status of the empire', rank: 'Legendary' },
+        { id: 7, name: 'Titan', price: 199, cat: 'privilege', icon: '⚔️', color: '#ff5722', desc: 'The power of titans in your hands', rank: 'Legendary' },
+        { id: 8, name: 'Legend Case', price: 25, cat: 'case', icon: '🎁', color: '#673ab7', desc: 'Chance to drop legendary items', rank: 'Common' },
+        { id: 9, name: 'Resource Pack', price: 15, cat: 'service', icon: '⚒️', color: '#607d8b', desc: 'Basic resource set for building', rank: 'Common' },
+        { id: 10, name: 'Fly Mode', price: 45, cat: 'service', icon: '🦅', color: '#03a9f4', desc: 'Ability to fly around the world', rank: 'Rare' }
     ];
 
     let cart = [];
@@ -417,33 +18,32 @@
     function renderProducts() {
         const container = document.getElementById('products-container');
         container.innerHTML = '';
-        
         const filtered = products.filter(p => {
             const matchesCat = currentFilter === 'all' || p.cat === currentFilter;
             const matchesSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase());
             return matchesCat && matchesSearch;
         });
-
         if (filtered.length === 0) {
-            container.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 50px; color: var(--text-muted);">Товары не найдены...</div>';
+            container.innerHTML = '&lt;div style="grid-column:1/-1;text-align:center;padding:50px;color:var(--text-muted);"&gt;No products found...&lt;/div&gt;';
             return;
         }
-
         filtered.forEach(p => {
             const card = document.createElement('div');
             card.className = 'product-card';
+            const rankColors = { Common: '#607d8b', Rare: '#2196f3', Elite: '#ffc107', Premium: '#e91e63', Legendary: '#f44336' };
             card.innerHTML = `
-                <div class="product-img" style="background: radial-gradient(circle, ${p.color}55 0%, #0d1122 100%)">
-                    <span style="font-size: 80px; filter: drop-shadow(0 0 15px ${p.color})">${p.icon}</span>
-                </div>
-                <div class="product-info">
-                    <div class="product-name">${p.name}</div>
-                    <div class="product-desc">${p.desc}</div>
-                    <div class="product-bottom">
-                        <div class="product-price">${p.price} ₽</div>
-                        <button class="btn-buy" onclick="addToCart(${p.id})">В корзину</button>
-                    </div>
-                </div>
+                &lt;div class="product-img" style="background: radial-gradient(circle, ${p.color}55 0%, #0d1122 100%)"&gt;
+                    &lt;span class="emoji-icon" style="color: ${p.color}"&gt;${p.icon}&lt;/span&gt;
+                &lt;/div&gt;
+                &lt;div class="product-info"&gt;
+                    &lt;span class="product-rank" style="background: ${p.color}33; color: ${p.color}"&gt;${p.rank}&lt;/span&gt;
+                    &lt;div class="product-name"&gt;${p.name}&lt;/div&gt;
+                    &lt;div class="product-desc"&gt;${p.desc}&lt;/div&gt;
+                    &lt;div class="product-bottom"&gt;
+                        &lt;div class="product-price"&gt;${p.price} &lt;span class="currency"&gt;₽&lt;/span&gt;&lt;/div&gt;
+                        &lt;button class="btn-buy" onclick="addToCart(${p.id})"&gt;Add to Cart&lt;/button&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
             `;
             container.appendChild(card);
         });
@@ -452,10 +52,9 @@
     function filterCategory(cat, el) {
         currentFilter = cat;
         document.querySelectorAll('.category-item').forEach(item => item.classList.remove('active'));
-        el.classList.add('active');
-        
-        const names = { all: 'Все товары', privilege: 'Привилегии', case: 'Сундуки', service: 'Услуги' };
-        document.getElementById('current-category-name').textContent = names[cat];
+        if (el) el.classList.add('active');
+        const names = { all: 'All Products', privilege: 'Privileges', case: 'Cases', service: 'Services' };
+        document.getElementById('current-category-name').textContent = names[cat] || 'All Products';
         renderProducts();
     }
 
@@ -473,47 +72,48 @@
             cart.push({ ...p, qty: 1 });
         }
         updateCart();
-        showToast();
+        showToast('✅ ' + p.name + ' added to cart!');
     }
 
     function updateCart() {
         const count = cart.reduce((sum, item) => sum + item.qty, 0);
         document.getElementById('cart-count').textContent = count;
-        
         const list = document.getElementById('cart-items');
         list.innerHTML = '';
         let total = 0;
-        
         if (cart.length === 0) {
-            list.innerHTML = '<div style="text-align: center; margin-top: 50px; color: var(--text-muted);">Корзина пуста</div>';
+            list.innerHTML = '&lt;div class="cart-empty"&gt;Your cart is empty&lt;/div&gt;';
+            document.getElementById('cart-footer').style.display = 'none';
+        } else {
+            document.getElementById('cart-footer').style.display = 'block';
+            cart.forEach(item => {
+                total += item.price * item.qty;
+                const div = document.createElement('div');
+                div.className = 'cart-item';
+                div.innerHTML = `
+                    &lt;div class="cart-item-icon"&gt;${item.icon}&lt;/div&gt;
+                    &lt;div class="cart-item-info"&gt;
+                        &lt;div class="name"&gt;${item.name}&lt;/div&gt;
+                        &lt;div class="price"&gt;${item.price} ₽ each&lt;/div&gt;
+                    &lt;/div&gt;
+                    &lt;div class="qty-controls"&gt;
+                        &lt;button class="qty-btn" onclick="changeQty(${item.id}, -1)"&gt;-&lt;/button&gt;
+                        &lt;span class="qty-value"&gt;${item.qty}&lt;/span&gt;
+                        &lt;button class="qty-btn" onclick="changeQty(${item.id}, 1)"&gt;+&lt;/button&gt;
+                    &lt;/div&gt;
+                    &lt;button class="cart-item-remove" onclick="removeFromCart(${item.id})"&gt;&amp;times;&lt;/button&gt;
+                `;
+                list.appendChild(div);
+            });
+            document.getElementById('subtotal').textContent = total + ' ₽';
+            document.getElementById('total-price').textContent = total + ' ₽';
         }
-
-        cart.forEach(item => {
-            total += item.price * item.qty;
-            const div = document.createElement('div');
-            div.className = 'cart-item';
-            div.innerHTML = `
-                <div style="font-size: 32px;">${item.icon}</div>
-                <div style="flex-grow: 1;">
-                    <div style="font-weight: bold;">${item.name}</div>
-                    <div style="font-size: 13px; color: var(--accent-blue);">${item.price} ₽</div>
-                </div>
-                <div style="display: flex; align-items: center; gap: 15px; background: rgba(255,255,255,0.05); padding: 5px 10px; border-radius: 5px;">
-                    <button onclick="changeQty(${item.id}, -1)" style="background: none; border: none; color: white; cursor:pointer; font-weight: bold; padding: 0 5px;">-</button>
-                    <span style="font-weight: bold; width: 20px; text-align: center;">${item.qty}</span>
-                    <button onclick="changeQty(${item.id}, 1)" style="background: none; border: none; color: white; cursor:pointer; font-weight: bold; padding: 0 5px;">+</button>
-                </div>
-                <button onclick="removeFromCart(${item.id})" style="background: none; border: none; color: #ff3e3e; cursor: pointer; font-size: 18px; margin-left: 10px;">&times;</button>
-            `;
-            list.appendChild(div);
-        });
-        document.getElementById('total-price').textContent = total;
     }
 
     function changeQty(id, delta) {
         const item = cart.find(i => i.id === id);
         item.qty += delta;
-        if (item.qty <= 0) {
+        if (item.qty &lt;= 0) {
             removeFromCart(id);
         } else {
             updateCart();
@@ -527,11 +127,26 @@
 
     function toggleCart() {
         document.getElementById('cart-modal').classList.toggle('open');
+        document.getElementById('cart-overlay').classList.toggle('open');
     }
 
-    function showToast() {
+    function handleCheckout() {
+        alert('Demo checkout — no real payment processing. Total: ' + document.getElementById('total-price').textContent);
+    }
+
+    function copyIP() {
+        const ip = document.getElementById('server-ip').textContent;
+        navigator.clipboard.writeText(ip).then(() => {
+            showToast('📋 IP copied: ' + ip);
+        }).catch(() => {
+            showToast('📋 Server IP: ' + ip);
+        });
+    }
+
+    function showToast(msg) {
         const t = document.getElementById('toast');
-        t.classList.add('show'); 
+        document.getElementById('toast-text').textContent = msg;
+        t.classList.add('show');
         setTimeout(() => t.classList.remove('show'), 3000);
     }
 
@@ -539,12 +154,32 @@
     function toggleAudio() {
         audioOn = !audioOn;
         document.getElementById('audio-icon').textContent = audioOn ? '🔊' : '🔇';
-        document.getElementById('audio-status').textContent = audioOn ? 'Звук включен' : 'Звук выключен';
-        // WebAudio logic can be added here if needed, following user interaction
+        document.getElementById('audio-status').textContent = audioOn ? 'Sound On' : 'Sound Off';
     }
 
-    // Initial render
+    // Snow particles
+    function createSnow() {
+        const container = document.getElementById('snow-container');
+        for (let i = 0; i &lt; 50; i++) {
+            const flake = document.createElement('div');
+            flake.className = 'snowflake';
+            flake.style.left = Math.random() * 100 + '%';
+            flake.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            flake.style.animationDelay = (Math.random() * 5) + 's';
+            flake.style.width = (Math.random() * 3 + 1) + 'px';
+            flake.style.height = flake.style.width;
+            container.appendChild(flake);
+        }
+    }
+
+    function updateOnline() {
+        const count = 130 + Math.floor(Math.random() * 40);
+        document.getElementById('online-count').textContent = count;
+    }
+
     renderProducts();
-</script>
-</body>
-</html>
+    createSnow();
+    setInterval(updateOnline, 10000);
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
