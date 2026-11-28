@@ -35,6 +35,7 @@ body{
 }
 button,input{font:inherit}
 button{cursor:pointer;border:0}
+
 .top{
  position:sticky;top:0;z-index:20;
  background:rgba(9,13,34,.72);
@@ -52,12 +53,11 @@ button{cursor:pointer;border:0}
  background-clip:text;color:transparent;
 }
 nav{display:flex;gap:20px;margin:auto}
-nav a{
- color:#c1c4e1;text-decoration:none;transition:.3s;
-}
+nav a{color:#c1c4e1;text-decoration:none;transition:.3s}
 nav a:hover{color:#fff;text-shadow:0 0 15px var(--blue)}
 .online{font-size:11px;color:var(--muted);white-space:nowrap}
 .online b{color:#54e6a1}
+
 .carttop,.buy{
  color:white;font-weight:800;border-radius:12px;padding:11px 17px;
  background:linear-gradient(110deg,#7252ed,#b04fff,#ed63c4,#4bbdff);
@@ -74,7 +74,9 @@ nav a:hover{color:#fff;text-shadow:0 0 15px var(--blue)}
  transform:translateY(-4px) scale(1.025);
  box-shadow:0 12px 35px #a35bff88;
 }
+
 main{max-width:1180px;margin:25px auto 70px;padding:0 22px}
+
 .hero{
  min-height:310px;border-radius:25px;overflow:hidden;
  position:relative;display:flex;align-items:center;padding:42px;
@@ -95,7 +97,11 @@ main{max-width:1180px;margin:25px auto 70px;padding:0 22px}
 }
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes pulse{50%{transform:scale(1.25);opacity:.55}}
-.herotxt{max-width:540px;position:relative;z-index:2;animation:blurIn 1s both}
+
+.herotxt{
+ max-width:540px;position:relative;z-index:2;
+ animation:blurIn 1s both;
+}
 @keyframes blurIn{
  from{opacity:0;transform:translateY(25px);filter:blur(12px)}
  to{opacity:1;transform:none;filter:blur(0)}
@@ -115,9 +121,8 @@ main{max-width:1180px;margin:25px auto 70px;padding:0 22px}
  object-fit:contain;filter:drop-shadow(0 15px 25px #0006);
  animation:float 5s ease-in-out infinite;
 }
-@keyframes float{
- 50%{transform:translateY(-13px) rotate(1deg)}
-}
+@keyframes float{50%{transform:translateY(-13px) rotate(1deg)}}
+
 .stats{
  display:grid;grid-template-columns:1fr 1.5fr;
  gap:18px;margin:25px 0 38px;
@@ -127,9 +132,7 @@ main{max-width:1180px;margin:25px auto 70px;padding:0 22px}
  border-radius:19px;padding:19px;backdrop-filter:blur(22px);
  box-shadow:0 15px 40px #0003;transition:.35s;
 }
-.statbox{
- display:flex;align-items:center;gap:14px;
-}
+.statbox{display:flex;align-items:center;gap:14px}
 .statbox:hover,.info:hover{
  transform:translateY(-5px);
  border-color:#a77aff88;
@@ -152,6 +155,7 @@ main{max-width:1180px;margin:25px auto 70px;padding:0 22px}
  background:linear-gradient(90deg,#b77aff,#42d8ff);
  border-radius:20px;
 }
+
 .sectionhead{
  display:flex;align-items:end;justify-content:space-between;
  gap:15px;margin:35px 0 18px;
@@ -164,6 +168,7 @@ main{max-width:1180px;margin:25px auto 70px;padding:0 22px}
  outline:none;min-width:220px;backdrop-filter:blur(15px);
 }
 .search:focus{border-color:#b58aff;box-shadow:0 0 0 4px #a77aff22}
+
 .layout{display:grid;grid-template-columns:180px 1fr;gap:20px}
 .side{
  height:max-content;position:sticky;top:90px;padding:12px;
@@ -179,6 +184,7 @@ main{max-width:1180px;margin:25px auto 70px;padding:0 22px}
  background:linear-gradient(100deg,#865aff55,#35caff22);
  color:white;box-shadow:inset 3px 0 #b88aff;
 }
+
 .grid{
  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
  gap:16px;
@@ -222,6 +228,7 @@ main{max-width:1180px;margin:25px auto 70px;padding:0 22px}
  pointer-events:none;
 }
 @keyframes orbit{to{transform:rotate(360deg)}}
+
 .cardimg img.mc-image{
  width:112px;height:112px;object-fit:contain;
  image-rendering:pixelated;
@@ -254,10 +261,12 @@ main{max-width:1180px;margin:25px auto 70px;padding:0 22px}
  grid-column:1/-1;text-align:center;padding:35px;
  background:var(--panel);border-radius:15px;color:var(--muted);
 }
+
 .info{margin-top:30px}
 .info h2{margin-top:0}
 .info p{color:var(--muted)}
 footer{text-align:center;color:#8f96b7;padding:28px}
+
 .overlay{
  position:fixed;inset:0;z-index:50;display:none;
  align-items:center;justify-content:center;padding:18px;
@@ -314,6 +323,7 @@ footer{text-align:center;color:#8f96b7;padding:28px}
 .extra small{display:block;color:var(--muted)}
 .extra b{font-size:12px;white-space:nowrap}
 .next{width:100%;margin-top:18px;padding:14px}
+
 .cartline{
  display:flex;align-items:center;gap:12px;
  padding:13px 0;border-bottom:1px solid var(--line);
@@ -334,6 +344,7 @@ footer{text-align:center;color:#8f96b7;padding:28px}
  border-radius:10px;margin:8px 0;
 }
 .rulescopy b{color:white}
+
 .toast{
  position:fixed;bottom:22px;left:50%;z-index:90;
  transform:translate(-50%,25px);opacity:0;pointer-events:none;
@@ -342,6 +353,7 @@ footer{text-align:center;color:#8f96b7;padding:28px}
  box-shadow:0 10px 35px #0008;transition:.3s;
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
+
 .snow{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
 .flake{
  position:absolute;top:-25px;color:#d8eaff;
@@ -356,6 +368,7 @@ footer{text-align:center;color:#8f96b7;padding:28px}
  transition:opacity .8s,transform .8s,filter .8s;
 }
 .reveal.visible{opacity:1;transform:none;filter:blur(0)}
+
 @media(max-width:900px){
  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
  .stats{grid-template-columns:1fr 1fr}
@@ -615,7 +628,7 @@ const images={
  'D.Gl.Moder':'netherite_leggings.png',
  'D.Owner':'netherite_ingot.png',
 
- 'Сундук с донатом':'chest.png',
+ 'Сундук с донатом':'chest_minecart.png',
  'Сундук с валютой':'gold_ingot.png',
  'Сундук с донат-вещами':'ender_pearl.png',
  'Сундук с рилликами':'emerald.png',
@@ -625,8 +638,9 @@ const images={
  'Разбан':'paper.png'
 };
 
-const ASSET_BASE=
- 'https://mcasset.cloud/latest/assets/minecraft/textures/item/';
+/* Фиксированная версия текстур */
+const ASSET_BASE =
+ 'https://mcasset.cloud/1.21.4/assets/minecraft/textures/item/';
 
 function imageUrl(name){
  return ASSET_BASE+(images[name]||'diamond.png');
@@ -634,6 +648,7 @@ function imageUrl(name){
 
 function productImage(name){
  const fallback=ASSET_BASE+'diamond.png';
+
  return `<img class="mc-image"
   src="${imageUrl(name)}"
   alt="${name}"
