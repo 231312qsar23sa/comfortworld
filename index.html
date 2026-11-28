@@ -1,185 +1,181 @@
-const products = [
-        { id: 1, name: 'Vampire', price: 29, cat: 'privilege', icon: '🧛‍♂️', color: '#9c27b0', desc: 'Purple vampire with eternal moon powers', rank: 'Starter' },
-        { id: 2, name: 'God', price: 49, cat: 'privilege', icon: '👑', color: '#ffc107', desc: 'Golden crown of the supreme gods', rank: 'Elite' },
-        { id: 3, name: 'Diablo', price: 59, cat: 'privilege', icon: '👹', color: '#f44336', desc: 'Red demon with sharp horns', rank: 'Elite' },
-        { id: 4, name: 'Pegasus', price: 79, cat: 'privilege', icon: '🦄', color: '#2196f3', desc: 'White winged unicorn on blue', rank: 'Premium' },
-        { id: 5, name: 'Rabbit', price: 99, cat: 'privilege', icon: '🐰', color: '#e91e63', desc: 'Cute white rabbit on lavender', rank: 'Premium' },
-        { id: 6, name: 'Elite', price: 149, cat: 'privilege', icon: '🎖️', color: '#4caf50', desc: 'Elite warrior status of the empire', rank: 'Legendary' },
-        { id: 7, name: 'Titan', price: 199, cat: 'privilege', icon: '⚔️', color: '#ff5722', desc: 'The power of titans in your hands', rank: 'Legendary' },
-        { id: 8, name: 'Legend Case', price: 25, cat: 'case', icon: '🎁', color: '#673ab7', desc: 'Chance to drop legendary items', rank: 'Common' },
-        { id: 9, name: 'Resource Pack', price: 15, cat: 'service', icon: '⚒️', color: '#607d8b', desc: 'Basic resource set for building', rank: 'Common' },
-        { id: 10, name: 'Fly Mode', price: 45, cat: 'service', icon: '🦅', color: '#03a9f4', desc: 'Ability to fly around the world', rank: 'Rare' }
-    ];
-
-    let cart = [];
-    let currentFilter = 'all';
-    let searchQuery = '';
-
-    function renderProducts() {
-        const container = document.getElementById('products-container');
-        container.innerHTML = '';
-        const filtered = products.filter(p => {
-            const matchesCat = currentFilter === 'all' || p.cat === currentFilter;
-            const matchesSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase());
-            return matchesCat && matchesSearch;
-        });
-        if (filtered.length === 0) {
- container.innerHTML = '&lt;div style="grid-column:1/-1;text-align:center;padding:50px;color:var(--text-muted);"&gt;No products found...&lt;/div&gt;';
-            return;
-        }
-        filtered.forEach(p => {
-            const card = document.createElement('div');
-            card.className = 'product-card';
-            const rankColors = { Common: '#607d8b', Rare: '#2196f3', Elite: '#ffc107', Premium: '#e91e63', Legendary: '#f44336' };
-            card.innerHTML = `
-                &lt;div class="product-img" style="background: radial-gradient(circle, ${p.color}55 0%, #0d1122 100%)"&gt;
-                    &lt;span class="emoji-icon" style="color: ${p.color}"&gt;${p.icon}&lt;/span&gt;
-                &lt;/div&gt;
-                &lt;div class="product-info"&gt;
-                    &lt;span class="product-rank" style="background: ${p.color}33; color: ${p.color}"&gt;${p.rank}&lt;/span&gt;
-                    &lt;div class="product-name"&gt;${p.name}&lt;/div&gt;
-                    &lt;div class="product-desc"&gt;${p.desc}&lt;/div&gt;
-                    &lt;div class="product-bottom"&gt;
-                        &lt;div class="product-price"&gt;${p.price} &lt;span class="currency"&gt;₽&lt;/span&gt;&lt;/div&gt;
-                        &lt;button class="btn-buy" onclick="addToCart(${p.id})"&gt;Add to Cart&lt;/button&gt;
-                    &lt;/div&gt;
-                &lt;/div&gt;
-            `;
-            container.appendChild(card);
-        });
-    }
-
-    function filterCategory(cat, el) {
-        currentFilter = cat;
-        document.querySelectorAll('.category-item').forEach(item => item.classList.remove('active'));
-        if (el) el.classList.add('active');
-        const names = { all: 'All Products', privilege: 'Privileges', case: 'Cases', service: 'Services' };
-        document.getElementById('current-category-name').textContent = names[cat] || 'All Products';
-        renderProducts();
-    }
-
-    function handleSearch(val) {
-        searchQuery = val;
-        renderProducts();
-    }
-
-    function addToCart(id) {
-        const p = products.find(item => item.id === id);
-        const inCart = cart.find(item => item.id === id);
-        if (inCart) {
-            inCart.qty++;
-        } else {
-            cart.push({ ...p, qty: 1 });
-        }
-        updateCart();
-        showToast('✅ ' + p.name + ' added to cart!');
-    }
-
-    function updateCart() {
-        const count = cart.reduce((sum, item) => sum + item.qty, 0);
-        document.getElementById('cart-count').textContent = count;
-        const list = document.getElementById('cart-items');
-        list.innerHTML = '';
-        let total = 0;
-        if (cart.length === 0) {
-            list.innerHTML = '&lt;div class="cart-empty"&gt;Your cart is empty&lt;/div&gt;';
-            document.getElementById('cart-footer').style.display = 'none';
-        } else {
-            document.getElementById('cart-footer').style.display = 'block';
-            cart.forEach(item => {
-                total += item.price * item.qty;
-                const div = document.createElement('div');
-                div.className = 'cart-item';
-                div.innerHTML = `
-                    &lt;div class="cart-item-icon"&gt;${item.icon}&lt;/div&gt;
-                    &lt;div class="cart-item-info"&gt;
-                        &lt;div class="name"&gt;${item.name}&lt;/div&gt;
-                        &lt;div class="price"&gt;${item.price} ₽ each&lt;/div&gt;
-                    &lt;/div&gt;
-                    &lt;div class="qty-controls"&gt;
-                        &lt;button class="qty-btn" onclick="changeQty(${item.id}, -1)"&gt;-&lt;/button&gt;
-                        &lt;span class="qty-value"&gt;${item.qty}&lt;/span&gt;
-                        &lt;button class="qty-btn" onclick="changeQty(${item.id}, 1)"&gt;+&lt;/button&gt;
-                    &lt;/div&gt;
-                    &lt;button class="cart-item-remove" onclick="removeFromCart(${item.id})"&gt;&amp;times;&lt;/button&gt;
-                `;
-                list.appendChild(div);
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;ComfortWorld - Winter Minecraft Server Shop&lt;/title&gt;
+    &lt;style&gt;
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Roboto', sans-serif; background: linear-gradient(180deg, #0a0a1a 0%, #1a1a2e 50%, #16213e 100%); color: #e0e0e0; min-height: 100vh; }
+        body::before { content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-image: radial-gradient(2px 2px at 20% 30%, rgba(255,255,255,0.8), transparent), radial-gradient(2px 2px at 80% 10%, rgba(255,255,255,0.6), transparent); background-size: 200px 200px; animation: snowfall 10s linear infinite; pointer-events: none; z-index: 0; }
+        @keyframes snowfall { from { transform: translateY(0); } to { transform: translateY(200px); } }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 1; }
+        header { background: rgba(0,0,0,0.6); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(200,162,255,0.3); padding: 15px 0; position: sticky; top: 0; z-index: 100; }
+        .header-content { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+        .logo { font-family: 'MedievalSharp', cursive; font-size: 1.8rem; color: #c8a2ff; text-shadow: 0 0 20px rgba(200,162,255,0.5); }
+        .logo span { color: #ff0040; }
+        nav { display: flex; gap: 15px; }
+        nav a { color: #b0b0b0; text-decoration: none; font-size: 0.95rem; }
+        nav a:hover { color: #ff0040; }
+        .cart-btn { background: rgba(200,162,255,0.15); border: 1px solid #c8a2ff; color: #c8a2ff; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 0.95rem; position: relative; }
+        .cart-count { position: absolute; top: -8px; right: -8px; background: #ff0040; color: #fff; border-radius: 50%; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: bold; }
+        .hero { text-align: center; padding: 60px 20px 40px; }
+        .hero h1 { font-family: 'MedievalSharp', cursive; font-size: 3rem; color: #fff; text-shadow: 0 0 40px rgba(200,162,255,0.6); margin-bottom: 10px; }
+        .hero p { font-size: 1.1rem; color: #999; max-width: 600px; margin: 0 auto 25px; }
+        .search-bar { display: inline-flex; align-items: center; background: rgba(255,255,255,0.08); border: 1px solid rgba(200,162,255,0.3); border-radius: 30px; padding: 8px 20px; width: 100%; max-width: 500px; }
+        .search-bar input { background: transparent; border: none; outline: none; color: #e0e0e0; font-size: 1rem; flex: 1; }
+        .search-icon { font-size: 1.2rem; color: #c8a2ff; }
+        .categories { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; padding: 10px 0 30px; }
+        .category-btn { background: rgba(255,255,255,0.05); border: 1px solid rgba(200,162,255,0.2); color: #b0b0b0; padding: 8px 20px; border-radius: 20px; cursor: pointer; transition: all 0.3s; }
+        .category-btn.active { background: #c8a2ff; color: #000; }
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; padding-bottom: 40px; }
+        .product-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(200,162,255,0.15); border-radius: 16px; padding: 25px; transition: all 0.3s; position: relative; }
+        .product-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, #ff0040, #c8a2ff); }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 10px 40px rgba(200,162,255,0.15); }
+        .product-icon { font-size: 3rem; margin-bottom: 12px; }
+        .product-name { font-size: 1.2rem; font-weight: 700; color: #fff; margin-bottom: 6px; }
+        .product-cat { font-size: 0.8rem; color: #888; text-transform: uppercase; }
+        .product-desc { font-size: 0.9rem; color: #999; margin-bottom: 15px; }
+        .product-price { font-size: 1.5rem; font-weight: 700; color: #ff0040; }
+        .add-to-cart { width: 100%; margin-top: 15px; padding: 12px; background: linear-gradient(135deg, #ff0040, #cc0033); border: none; border-radius: 10px; color: #fff; font-weight: 700; cursor: pointer; text-transform: uppercase; }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 200; display: none; align-items: center; justify-content: center; }
+        .modal-overlay.show { display: flex; }
+        .modal { background: linear-gradient(135deg, #1a1a2e, #16213e); border: 1px solid rgba(200,162,255,0.3); border-radius: 20px; padding: 30px; max-width: 500px; width: 90%; position: relative; }
+        .close-modal { position: absolute; top: 15px; right: 20px; font-size: 1.5rem; color: #888; cursor: pointer; background: none; border: none; }
+        .modal h2 { font-family: 'MedievalSharp', cursive; color: #c8a2ff; margin-bottom: 20px; }
+        .cart-item { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .cart-item-price { color: #ff0040; font-weight: 700; }
+        .cart-total { font-size: 1.3rem; color: #c8a2ff; font-weight: 700; text-align: right; margin: 15px 0; }
+        .checkout-btn { width: 100%; padding: 14px; background: linear-gradient(135deg, #ff0040, #cc0033); border: none; border-radius: 12px; color: #fff; font-size: 1.1rem; font-weight: 700; cursor: pointer; text-transform: uppercase; }
+        .demo-notice { text-align: center; font-size: 0.75rem; color: #666; margin-top: 10px; }
+        .cart-empty { text-align: center; color: #666; padding: 30px 0; }
+        footer { background: rgba(0,0,0,0.5); border-top: 1px solid rgba(200,162,255,0.15); padding: 30px 0; text-align: center; margin-top: 40px; }
+        footer p { color: #666; font-size: 0.85rem; }
+        footer a { color: #c8a2ff; text-decoration: none; }
+        .server-ip { color: #ff0040; font-weight: 700; font-family: monospace; }
+        @media (max-width: 768px) { .hero h1 { font-size: 2rem; } .header-content { flex-direction: column; text-align: center; } .products-grid { grid-template-columns: 1fr; } nav { justify-content: center; } }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;header&gt;
+        &lt;div class="container"&gt;
+            &lt;div class="header-content"&gt;
+                &lt;div class="logo"&gt;Comfort&lt;span&gt;World&lt;/span&gt;&lt;/div&gt;
+                &lt;nav&gt;
+                    &lt;a href="#shop"&gt;Shop&lt;/a&gt;
+                    &lt;a href="#"&gt;Rules (Demo)&lt;/a&gt;
+                    &lt;a href="#"&gt;Discord (Demo)&lt;/a&gt;
+                    &lt;a href="#"&gt;Support (Demo)&lt;/a&gt;
+                &lt;/nav&gt;
+                &lt;button class="cart-btn" onclick="toggleCart()"&gt;Cart &lt;span class="cart-count" id="cart-count"&gt;0&lt;/span&gt;&lt;/button&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/header&gt;
+    &lt;section class="hero"&gt;
+        &lt;div class="container"&gt;
+            &lt;h1&gt;❄️ Winter Castle Shop ❄️&lt;/h1&gt;
+            &lt;p&gt;Welcome to ComfortWorld — a dark snowy winter Minecraft server.&lt;/p&gt;
+            &lt;div class="search-bar"&gt;
+                &lt;span class="search-icon"&gt;🔍&lt;/span&gt;
+                &lt;input type="text" id="search-input" placeholder="Search products..."&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/section&gt;
+    &lt;section class="container" id="shop"&gt;
+        &lt;div class="categories"&gt;
+            &lt;button class="category-btn active" data-cat="all" onclick="filterCat('all', this)"&gt;All&lt;/button&gt;
+            &lt;button class="category-btn" data-cat="privilege" onclick="filterCat('privilege', this)"&gt;Privileges&lt;/button&gt;
+            &lt;button class="category-btn" data-cat="minion" onclick="filterCat('minion', this)"&gt;Minions&lt;/button&gt;
+            &lt;button class="category-btn" data-cat="world" onclick="filterCat('world', this)"&gt;Worlds&lt;/button&gt;
+            &lt;button class="category-btn" data-cat="bundle" onclick="filterCat('bundle', this)"&gt;Bundles&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;div class="products-grid" id="product-list"&gt;&lt;/div&gt;
+    &lt;/section&gt;
+    &lt;div class="modal-overlay" id="cart-modal"&gt;
+        &lt;div class="modal"&gt;
+            &lt;button class="close-modal" onclick="toggleCart()"&gt;&times;&lt;/button&gt;
+            &lt;h2&gt;Your Cart&lt;/h2&gt;
+            &lt;div id="cart-items"&gt;
+                &lt;p class="cart-empty" id="cart-empty-msg"&gt;Your cart is empty&lt;/p&gt;
+            &lt;/div&gt;
+            &lt;div class="cart-total" id="cart-total" style="display:none;"&gt;Total: $0&lt;/div&gt;
+            &lt;button class="checkout-btn" onclick="doCheckout()"&gt;Proceed to Checkout&lt;/button&gt;
+            &lt;p class="demo-notice"&gt;⚠️ Demo mode — no real payment&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;footer&gt;
+        &lt;div class="container"&gt;
+            &lt;p&gt;Server IP: &lt;span class="server-ip"&gt;demo.comfortworld.net&lt;/span&gt; (demo placeholder)&lt;/p&gt;
+            &lt;p&gt;Discord: &lt;a href="#"&gt;Demo link&lt;/a&gt;&lt;/p&gt;
+            &lt;p&gt;© 2024 ComfortWorld — Demo Shop&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/footer&gt;
+    &lt;script&gt;
+        const products = [
+            { id: 1, name: 'Vampire Rank', price: 29, cat: 'privilege', icon: '🧛', desc: 'Dark elegance with special wings.' },
+            { id: 2, name: 'Ice Dragon', price: 49, cat: 'minion', icon: '🐉', desc: 'An icy guardian minion.' },
+            { id: 3, name: 'Snow Fortress', price: 99, cat: 'world', icon: '🏰', desc: 'Complete snowy castle world.' },
+            { id: 4, name: 'PvP Champion', price: 19, cat: 'privilege', icon: '⚔️', desc: 'Combat ranks and kits.' },
+            { id: 5, name: 'Frost Crystal', price: 14, cat: 'minion', icon: '💎', desc: 'Boost XP gain by 2x.' },
+            { id: 6, name: 'Winter Event Pass', price: 39, cat: 'bundle', icon: '❄️', desc: 'Seasonal rewards and cosmetics.' },
+            { id: 7, name: 'Phantom Mount', price: 34, cat: 'privilege', icon: '👻', desc: 'Spectral phantom steed.' },
+            { id: 8, name: 'Yeti Minion', price: 44, cat: 'minion', icon: '🦍', desc: 'Gather rare winter resources.' }
+        ];
+        const cart = [];
+        let searchQuery = '';
+        function renderProducts() {
+            const c = document.getElementById('product-list');
+            if (!c) return;
+            const f = products.filter(p => p.name.toLowerCase().includes(searchQuery.toLowerCase()));
+            c.innerHTML = f.map(p => '&lt;div class="product-card"&gt;&lt;div class="product-icon"&gt;' + p.icon + '&lt;/div&gt;&lt;div class="product-name"&gt;' + p.name + '&lt;/div&gt;&lt;div class="product-cat"&gt;' + p.cat + '&lt;/div&gt;&lt;div class="product-desc"&gt;' + p.desc + '&lt;/div&gt;&lt;div class="product-price"&gt;$' + p.price + '&lt;/div&gt;&lt;button class="add-to-cart" data-id="' + p.id + '"&gt;Add to Cart&lt;/button&gt;&lt;/div&gt;').join('');
+            c.querySelectorAll('.add-to-cart').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    addToCart(parseInt(btn.dataset.id));
+                    btn.textContent = 'Added!';
+                    setTimeout(() => btn.textContent = 'Add to Cart', 1500);
+                });
             });
-            document.getElementById('subtotal').textContent = total + ' ₽';
-            document.getElementById('total-price').textContent = total + ' ₽';
         }
-    }
-
-    function changeQty(id, delta) {
-        const item = cart.find(i => i.id === id);
-        item.qty += delta;
-        if (item.qty &lt;= 0) {
-            removeFromCart(id);
-        } else {
-            updateCart();
+        function addToCart(id) {
+            const p = products.find(x => x.id === id);
+            cart.push(p);
+            document.getElementById('cart-count').textContent = cart.length;
+            const ci = document.getElementById('cart-items');
+            const em = document.getElementById('cart-empty-msg');
+            if (em) em.style.display = 'none';
+            ci.innerHTML = cart.map(x => '&lt;div class="cart-item"&gt;&lt;span&gt;' + x.icon + ' ' + x.name + '&lt;/span&gt;&lt;span class="cart-item-price"&gt;$' + x.price + '&lt;/span&gt;&lt;/div&gt;').join('');
+            const te = document.getElementById('cart-total');
+            te.style.display = 'block';
+            te.textContent = 'Total: $' + cart.reduce((s,x) => s + x.price, 0);
         }
-    }
-
-    function removeFromCart(id) {
-        cart = cart.filter(i => i.id !== id);
-        updateCart();
-    }
-
-    function toggleCart() {
-        document.getElementById('cart-modal').classList.toggle('open');
-        document.getElementById('cart-overlay').classList.toggle('open');
-    }
-
-    function handleCheckout() {
-        alert('Demo checkout — no real payment processing. Total: ' + document.getElementById('total-price').textContent);
-    }
-
-    function copyIP() {
-        const ip = document.getElementById('server-ip').textContent;
-        navigator.clipboard.writeText(ip).then(() => {
-            showToast('📋 IP copied: ' + ip);
-        }).catch(() => {
-            showToast('📋 Server IP: ' + ip);
-        });
-    }
-
-    function showToast(msg) {
-        const t = document.getElementById('toast');
-        document.getElementById('toast-text').textContent = msg;
-        t.classList.add('show');
-        setTimeout(() => t.classList.remove('show'), 3000);
-    }
-
-    let audioOn = false;
-    function toggleAudio() {
-        audioOn = !audioOn;
-        document.getElementById('audio-icon').textContent = audioOn ? '🔊' : '🔇';
-        document.getElementById('audio-status').textContent = audioOn ? 'Sound On' : 'Sound Off';
-    }
-
-    // Snow particles
-    function createSnow() {
-        const container = document.getElementById('snow-container');
-        for (let i = 0; i &lt; 50; i++) {
-            const flake = document.createElement('div');
-            flake.className = 'snowflake';
-            flake.style.left = Math.random() * 100 + '%';
-            flake.style.animationDuration = (Math.random() * 5 + 5) + 's';
-            flake.style.animationDelay = (Math.random() * 5) + 's';
-            flake.style.width = (Math.random() * 3 + 1) + 'px';
-            flake.style.height = flake.style.width;
-            container.appendChild(flake);
+        function toggleCart() { document.getElementById('cart-modal').classList.toggle('show'); }
+        function filterCat(cat, btn) {
+            document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const c = document.getElementById('product-list');
+            if (!c) return;
+            const f = cat === 'all' ? products : products.filter(p => p.cat === cat);
+            c.innerHTML = f.map(p => '&lt;div class="product-card"&gt;&lt;div class="product-icon"&gt;' + p.icon + '&lt;/div&gt;&lt;div class="product-name"&gt;' + p.name + '&lt;/div&gt;&lt;div class="product-cat"&gt;' + p.cat + '&lt;/div&gt;&lt;div class="product-desc"&gt;' + p.desc + '&lt;/div&gt;&lt;div class="product-price"&gt;$' + p.price + '&lt;/div&gt;&lt;button class="add-to-cart" data-id="' + p.id + '"&gt;Add to Cart&lt;/button&gt;&lt;/div&gt;').join('');
+            c.querySelectorAll('.add-to-cart').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    addToCart(parseInt(btn.dataset.id));
+                    btn.textContent = 'Added!';
+                    setTimeout(() => btn.textContent = 'Add to Cart', 1500);
+                });
+            });
         }
-    }
-
-    function updateOnline() {
-        const count = 130 + Math.floor(Math.random() * 40);
-        document.getElementById('online-count').textContent = count;
-    }
-
-    renderProducts();
-    createSnow();
-    setInterval(updateOnline, 10000);
-&lt;/script&gt;
+        function doCheckout() {
+            if (cart.length === 0) { alert('Cart is empty! This is a demo.'); return; }
+            const total = cart.reduce((s, x) => s + x.price, 0);
+            alert('DEMO: ' + cart.length + ' items, $' + total + '. No payment processed.');
+            cart.length = 0;
+            document.getElementById('cart-count').textContent = '0';
+            document.getElementById('cart-items').innerHTML = '&lt;p class="cart-empty"&gt;Your cart is empty&lt;/p&gt;';
+            document.getElementById('cart-total').style.display = 'none';
+            toggleCart();
+        }
+        document.getElementById('search-input').addEventListener('input', e => { searchQuery = e.target.value; renderProducts(); });
+        document.addEventListener('DOMContentLoaded', () => { renderProducts(); });
+    &lt;/script&gt;
 &lt;/body&gt;
 &lt;/html&gt;
